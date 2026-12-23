@@ -357,6 +357,71 @@ input[type=checkbox]:checked:after
     display: none;
 }
 
+/* Reset both values on each task so nested items do not inherit the parent marker. */
+:is(.HyperMD-task-line, li.task-list-item)
+{
+    --nord-task-color: var(--frost3);
+    --nord-task-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 22 22'%3E%3Cpath d='M3.83 10.3 8.1 14.46 16.15 5.68' fill='none' stroke='black' stroke-width='3.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* In progress */
+:is(.HyperMD-task-line, li.task-list-item)[data-task="/"]
+{
+    --nord-task-color: var(--frost2);
+    --nord-task-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 22 22'%3E%3Ccircle cx='10' cy='10' r='6.9' fill='none' stroke='black' stroke-width='2.2'/%3E%3Cpath d='M10 6.47V10.1L12.8 11.82' fill='none' stroke='black' stroke-width='2.05' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* Cancelled */
+:is(.HyperMD-task-line, li.task-list-item)[data-task="-"]
+{
+    --nord-task-color: var(--red);
+    --nord-task-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 22 22'%3E%3Ccircle cx='10' cy='10' r='6.8' fill='none' stroke='black' stroke-width='2.35'/%3E%3Cpath d='M5.42 5.42 14.58 14.58' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    color: color-mix(in srgb, var(--red) 65%, var(--text-normal));
+    text-decoration: var(--checklist-done-decoration);
+}
+
+:where(.HyperMD-task-line, li.task-list-item) input.task-list-item-checkbox
+{
+    --checkbox-size: 1em;
+    --checkbox-radius: 0.28em;
+    --checkbox-color: var(--nord-task-color);
+    --checkbox-color-hover: var(--checkbox-color);
+    --checkbox-marker-color: var(--light3);
+    font-size: inherit;
+}
+
+:where(.HyperMD-task-line, li.task-list-item) input.task-list-item-checkbox:not(:checked)
+{
+    background-color: var(--background-secondary);
+    border-color: var(--frost2);
+}
+
+:where(.HyperMD-task-line, li.task-list-item) input.task-list-item-checkbox:checked
+{
+    box-shadow: none;
+}
+
+:where(.HyperMD-task-line, li.task-list-item) input.task-list-item-checkbox:checked::after
+{
+    display: block;
+    mask: var(--nord-task-icon) center / 100% no-repeat;
+}
+
+:where(.HyperMD-task-line, li.task-list-item) input.task-list-item-checkbox:hover
+{
+    box-shadow: 0 0 0 2px var(--background-modifier-border-focus);
+}
+
+/* Keep a parent's text decoration out of its subtasks. */
+li.task-list-item:not(.is-collapsed):is([data-task="x" i], [data-task="-"]) > :is(ul, ol)
+{
+    display: inline-block;
+    width: 100%;
+    margin-block: 0;
+    vertical-align: top;
+    color: var(--text-normal);
+}
+
 code[class*="language-"],
 pre[class*="language-"]
 {
